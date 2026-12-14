@@ -58,3 +58,10 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - **UI decision:** Display Celsius and Fahrenheit symbols for clarity.
 - **Concepts learned:** TypeScript union types, void return types, multiple states and typed callback props.
 - **TODO:** Weather API integration and selector styling.
+
+## 2026-12-14 — WeatherCard component
+
+- Implemented the weather results component using sample data.
+- Grouped weather properties into a reusable TypeScript type.
+- Passed the weather object from App to WeatherCard through props.
+- TODO: API integration, dynamic units and saving locations.
