@@ -139,3 +139,12 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - **Coverage:** Statements 89.80%, branches 71.02%, functions 96.49%, lines 92.18%.
 - **Result:** All configured coverage thresholds exceeded.
 - **TODO:** Production deployment and pull request submission.
+
+## 2026-12-15 — Production deployment
+
+- **Did:** Deployed the Weather Dashboard to Vercel.
+- **Issue:** Dependency installation failed because pnpm required build-script approval for @parcel/watcher.
+- **Resolution:** Approved the required dependency and committed pnpm-workspace.yaml.
+- **Verification:** 32 tests passed, zero lint warnings and errors, and harness integrity passed.
+- **Deployment:** https://wthrdshbrd.vercel.app
+- **TODO:** Production smoke testing and pull request submission.
