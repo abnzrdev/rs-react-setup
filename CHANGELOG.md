@@ -74,3 +74,16 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - Reason: Reduce component complexity and satisfy the maximum function length rule.
 - Concepts: Custom hooks, separation of concerns and immutable array updates.
 - TODO: Individual refresh and localStorage persistence.
+
+## Weather API integration — earlier implementation
+
+- Integrated Open-Meteo geocoding and weather APIs.
+- Implemented loading, validation, error handling and effect cleanup.
+- Kept temperatures in Celsius internally and converted for display.
+
+## Saved location persistence
+
+- Implemented reusable useLocalStorage custom hook.
+- Chose a custom hook instead of inline persistence logic for reusability and separation of concerns.
+- Concepts: TypeScript generics, lazy state initialization, JSON serialization and browser storage.
+- TODO: Individual location refresh and tests.

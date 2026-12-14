@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useLocalStorage } from './useLocalStorage';
 import { addLocation, removeLocation } from '../savedLocations';
 import type { SavedLocation } from '../savedLocations';
 import type { Weather, Units } from '../weatherApi';
 
 export function useSavedLocations() {
-  const [savedLocations, setSavedLocations] = useState<SavedLocation[]>([]);
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>(
+    'weather-saved-locations',
+    [],
+  );
 
   function save(weather: Weather, unit: Units) {
     const location: SavedLocation = {
