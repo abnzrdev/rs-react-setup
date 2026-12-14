@@ -1,20 +1,25 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+// Main App component
+
+import { useState } from 'react';
+
+function SearchBar({ city, setCity }: { city: string; setCity: (value: string) => void }) {
+  return (
+    <div>
+      <input value={city} onChange={(event) => setCity(event.target.value)} />
+
+      <button onClick={() => alert(city)}>search</button>
+    </div>
+  );
+}
+
 export function App() {
+  const [city, setCity] = useState('');
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+      <SearchBar city={city} setCity={setCity} />
+      <p>Current City; {city}</p>
     </main>
   );
 }

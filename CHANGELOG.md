@@ -1,1 +1,51 @@
 # Decision log — Weather Dashboard (Task 1)
+
+## 2026-12-13 — Initial UI design and component hierarchy
+
+### What I did
+
+- Designed the initial Weather Dashboard layout.
+- Identified the main UI components.
+
+### Decisions
+
+- App is the root React component.
+- SearchBar contains the city input, units selector and Search button.
+- WeatherCard displays the current city and its weather information.
+- SavedLocations manages the collection of saved cities.
+- SavedLocationItem represents an individual saved city.
+- Metric/Imperial selection uses a segmented control, not a dropdown.
+- The page title will use a regular HTML h1 element inside App.
+
+### Reasoning
+
+- Each component has a clear responsibility.
+- SavedLocationItem is separate because every saved city has the same structure and individual refresh/remove actions.
+- SavedLocations manages the collection, while SavedLocationItem represents one entry.
+
+### Concepts learned
+
+- Function components and class components.
+- React Hooks.
+- Component hierarchy and component composition.
+- HTML elements versus React components.
+- Error Boundaries.
+
+![Weather Dashboard design](docs/images/weather-dashboard-design.webp)
+
+### Decision: City input state ownership
+
+- Choice: App owns the city input state.
+- Reason: App needs the city for searching and fetching weather.
+- SearchBar receives the current city and an update function through props.
+- This avoids maintaining duplicate state in multiple components.
+
+Concepts: Single Source of Truth, Lifting State Up, Props.
+
+## 2026-12-14 — Controlled input and component communication
+
+- **Did:** Implemented SearchBar, controlled city input and a temporary Search button alert.
+- **Options considered:** Keeping state inside SearchBar or lifting it into App.
+- **Decision & justification:** App owns the city state to avoid duplication and make it available to other components through props.
+- **Concepts explained:** useState, destructuring, variable scope, callbacks, event handling, controlled inputs and TypeScript prop types.
+- **TODO:** Units selector, static results layout and weather API integration.
