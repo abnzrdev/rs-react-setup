@@ -49,3 +49,12 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - **Decision & justification:** App owns the city state to avoid duplication and make it available to other components through props.
 - **Concepts explained:** useState, destructuring, variable scope, callbacks, event handling, controlled inputs and TypeScript prop types.
 - **TODO:** Units selector, static results layout and weather API integration.
+
+## 2026-12-14 — Temperature unit selector
+
+- **Did:** Implemented Metric and Imperial unit selection.
+- **Decision:** Metric is the default unit.
+- **Reasoning:** App owns the unit state because weather results will depend on the selected unit.
+- **UI decision:** Display Celsius and Fahrenheit symbols for clarity.
+- **Concepts learned:** TypeScript union types, void return types, multiple states and typed callback props.
+- **TODO:** Weather API integration and selector styling.
