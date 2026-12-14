@@ -1,9 +1,10 @@
 // Main App component
 
-import { useState, useEffect } from 'react';
-import { searchWeather } from './weatherApi';
+import { useState } from 'react';
 import type { Weather, Units } from './weatherApi';
-
+import type { SavedLocation } from './savedLocations';
+import { useWeatherSearch } from './hooks/useWeatherSearch';
+import { useSavedLocations } from './hooks/useSavedLocations';
 function SearchBar({
   city,
   setCity,
@@ -39,7 +40,15 @@ function SearchBar({
   );
 }
 
-function WeatherCard({ weather, unit }: { weather: Weather; unit: Units }) {
+function WeatherCard({
+  weather,
+  unit,
+  onSave,
+}: {
+  weather: Weather;
+  unit: Units;
+  onSave: () => void;
+}) {
   const temperature = (value: number) =>
     unit === 'metric' ? `${value.toFixed(1)}°C` : `${(value * 1.8 + 32).toFixed(1)}°F`;
 
@@ -64,7 +73,43 @@ function WeatherCard({ weather, unit }: { weather: Weather; unit: Units }) {
         <p>Pressure: {weather.pressure} hPa</p>
       </div>
 
-      <button>Save Location</button>
+      <button onClick={onSave}>Save Location</button>
+    </section>
+  );
+}
+
+function SavedLocations({
+  locations,
+  onRemove,
+}: {
+  locations: SavedLocation[];
+  onRemove: (id: string) => void;
+}) {
+  return (
+    <section>
+      <h2>Saved Locations</h2>
+
+      {locations.length === 0 && <p>No saved locations yet.</p>}
+
+      <ul>
+        {locations.map((location) => (
+          <li key={location.id}>
+            <h3>{location.name}</h3>
+
+            {location.weather && (
+              <p>
+                {location.units === 'metric'
+                  ? `${location.weather.tempC.toFixed(1)}°C`
+                  : `${(location.weather.tempC * 1.8 + 32).toFixed(1)}°F`}
+              </p>
+            )}
+
+            <p>Units: {location.units}</p>
+
+            <button onClick={() => onRemove(location.id)}>Remove</button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -73,56 +118,8 @@ export function App() {
   const [city, setCity] = useState('');
   const [unit, setUnit] = useState<Units>('metric');
 
-  const [query, setQuery] = useState<{
-    city: string;
-    unit: Units;
-  } | null>(null);
-
-  const [weather, setWeather] = useState<Weather | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  function handleSearch() {
-    const trimmedCity = city.trim();
-
-    if (!trimmedCity || !/\p{L}/u.test(trimmedCity)) {
-      setError('Please enter a valid city name.');
-      setWeather(null);
-      setLoading(false);
-      setQuery(null);
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-    setWeather(null);
-    setQuery({ city: trimmedCity, unit });
-  }
-
-  useEffect(() => {
-    if (!query) return;
-
-    const controller = new AbortController();
-
-    searchWeather(query.city, controller.signal)
-      .then((result) => {
-        if (!controller.signal.aborted) {
-          setWeather(result);
-        }
-      })
-      .catch((err: unknown) => {
-        if (!controller.signal.aborted) {
-          setError(err instanceof Error ? err.message : 'Something went wrong.');
-        }
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      });
-
-    return () => controller.abort();
-  }, [query]);
+  const { query, weather, loading, error, search } = useWeatherSearch();
+  const { savedLocations, save, remove } = useSavedLocations();
 
   return (
     <main>
@@ -133,14 +130,18 @@ export function App() {
         setCity={setCity}
         unit={unit}
         setUnit={setUnit}
-        onSearch={handleSearch}
+        onSearch={() => search(city, unit)}
       />
 
       {loading && <p>Loading weather...</p>}
 
       {error && <p role="alert">{error}</p>}
 
-      {weather && query && !loading && <WeatherCard weather={weather} unit={query.unit} />}
+      {weather && query && !loading && (
+        <WeatherCard weather={weather} unit={query.unit} onSave={() => save(weather, query.unit)} />
+      )}
+
+      <SavedLocations locations={savedLocations} onRemove={remove} />
     </main>
   );
 }

@@ -65,3 +65,12 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - Grouped weather properties into a reusable TypeScript type.
 - Passed the weather object from App to WeatherCard through props.
 - TODO: API integration, dynamic units and saving locations.
+
+## 2026-12-14 — Saved locations and custom hook refactoring
+
+- Implemented saving, removing and duplicate prevention.
+- Chose useState with pure update functions for simpler state management.
+- Extracted weather search and saved location logic into custom hooks.
+- Reason: Reduce component complexity and satisfy the maximum function length rule.
+- Concepts: Custom hooks, separation of concerns and immutable array updates.
+- TODO: Individual refresh and localStorage persistence.
