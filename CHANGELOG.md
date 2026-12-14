@@ -96,3 +96,10 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - Used useCallback to prevent unnecessary requests.
 - Added individual loading states and error handling.
 - Added last-updated timestamps.
+
+## Error Boundary implementation
+
+- Implemented a class-based Error Boundary.
+- Added fallback UI and recovery button.
+- Implemented an intentional error trigger.
+- Added error logging through componentDidCatch.

@@ -6,6 +6,8 @@ import type { SavedLocation } from './savedLocations';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { useSavedLocations } from './hooks/useSavedLocations';
 import { useLocationRefresh } from './hooks/useLocationRefresh';
+import { ErrorBoundary } from './ErrorBoundary';
+import { ErrorTrigger } from './ErrorTrigger';
 
 function SearchBar({
   city,
@@ -154,6 +156,14 @@ function SavedLocations({
 }
 
 export function App() {
+  return (
+    <ErrorBoundary>
+      <WeatherDashboard />
+    </ErrorBoundary>
+  );
+}
+
+function WeatherDashboard() {
   const [city, setCity] = useState('');
   const [unit, setUnit] = useState<Units>('metric');
 
@@ -181,6 +191,8 @@ export function App() {
       )}
 
       <SavedLocations locations={savedLocations} onRemove={remove} onUpdate={update} />
+
+      <ErrorTrigger />
     </main>
   );
 }
