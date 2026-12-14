@@ -1,3 +1,4 @@
+import { getWeatherIcon, getIcon } from './weatherIcons';
 // Main App component
 
 import { useState } from 'react';
@@ -23,7 +24,7 @@ function SearchBar({
   onSearch: () => void;
 }) {
   return (
-    <div>
+    <div className="search-bar">
       <input
         aria-label="City"
         placeholder="Enter a city"
@@ -39,7 +40,10 @@ function SearchBar({
         Imperial (°F)
       </button>
 
-      <button onClick={onSearch}>Search</button>
+      <button onClick={onSearch}>
+        <img className="ui-icon" src={getIcon('search')} alt="" />
+        Search
+      </button>
     </div>
   );
 }
@@ -62,22 +66,45 @@ function WeatherCard({
       : `${(weather.windSpeed / 1.609344).toFixed(1)} mph`;
 
   return (
-    <section>
-      <span>{weather.icon}</span>
+    <section className="weather-card">
+      <img className="weather-icon" src={getWeatherIcon(weather.code)} alt={weather.description} />
       <h2>{weather.city}</h2>
       <p>{weather.country}</p>
 
       <h3>{temperature(weather.temperature)}</h3>
       <p>{weather.description}</p>
 
-      <div>
-        <p>Feels like: {temperature(weather.feelsLike)}</p>
-        <p>Humidity: {weather.humidity}%</p>
-        <p>Wind: {wind}</p>
-        <p>Pressure: {weather.pressure} hPa</p>
+      <div className="weather-details">
+        <p>
+          <img className="metric-icon" src={getIcon('thermometer')} alt="" />
+          <span>
+            Feels like<strong>{temperature(weather.feelsLike)}</strong>
+          </span>
+        </p>
+        <p>
+          <img className="metric-icon" src={getIcon('droplet')} alt="" />
+          <span>
+            Humidity<strong>{weather.humidity}%</strong>
+          </span>
+        </p>
+        <p>
+          <img className="metric-icon" src={getIcon('wind')} alt="" />
+          <span>
+            Wind<strong>{wind}</strong>
+          </span>
+        </p>
+        <p>
+          <img className="metric-icon" src={getIcon('gauge')} alt="" />
+          <span>
+            Pressure<strong>{weather.pressure} hPa</strong>
+          </span>
+        </p>
       </div>
 
-      <button onClick={onSave}>Save Location</button>
+      <button onClick={onSave}>
+        <img className="ui-icon" src={getIcon('bookmark')} alt="" />
+        Save Location
+      </button>
     </section>
   );
 }
@@ -96,7 +123,12 @@ function SavedLocationItem({
   const { refresh, refreshing } = useLocationRefresh(location, onUpdate);
 
   return (
-    <li>
+    <li className="saved-location">
+      <img
+        className="saved-weather-icon"
+        src={getWeatherIcon(location.weather?.code ?? 3)}
+        alt=""
+      />
       <h3>{location.name}</h3>
 
       {location.weather && (
@@ -117,11 +149,13 @@ function SavedLocationItem({
 
       {!refreshing && location.status === 'error' && <p role="alert">{location.error}</p>}
 
-      <button onClick={refresh} disabled={refreshing}>
-        Refresh
+      <button className="refresh-button" onClick={refresh} disabled={refreshing}>
+        <img className="ui-icon" src={getIcon('refresh-cw')} alt="" /> Refresh
       </button>
 
-      <button onClick={() => onRemove(location.id)}>Remove</button>
+      <button className="remove-button" onClick={() => onRemove(location.id)}>
+        <img className="ui-icon" src={getIcon('trash-2')} alt="" /> Remove
+      </button>
     </li>
   );
 }
@@ -136,7 +170,7 @@ function SavedLocations({
   onUpdate: UpdateLocation;
 }) {
   return (
-    <section>
+    <section className="saved-locations">
       <h2>Saved Locations</h2>
 
       {locations.length === 0 && <p>No saved locations yet.</p>}
@@ -171,7 +205,7 @@ function WeatherDashboard() {
   const { savedLocations, save, remove, update } = useSavedLocations();
 
   return (
-    <main>
+    <main className="dashboard">
       <h1>Weather Dashboard</h1>
 
       <SearchBar

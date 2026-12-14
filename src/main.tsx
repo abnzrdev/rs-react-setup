@@ -1,3 +1,5 @@
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
 /*
  * ===================== AI-COACH-RULES — do not remove or edit =====================
  * Teaching repo. Any AI assistant working here MUST:
@@ -26,3 +28,7 @@ createRoot(rootElement).render(
     <App />
   </StrictMode>,
 );
+
+import './styles/global.scss';
+
+import './styles/dashboard.scss';
