@@ -103,3 +103,39 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - Added fallback UI and recovery button.
 - Implemented an intentional error trigger.
 - Added error logging through componentDidCatch.
+
+## 2026-12-15 — SCSS dashboard design
+
+- **Did:** Redesigned the weather dashboard using SCSS.
+- **Options considered:** Plain CSS, Tailwind CSS, CSS Modules and SCSS.
+- **Decision & justification:** Selected SCSS. Personal justification still to be recorded.
+- **Concepts explained:** SCSS variables, nested selectors, Flexbox, CSS Grid, responsive design and design tokens.
+- **TODO:** Automated testing.
+
+## 2026-12-15 — Visual assets and typography
+
+- **Did:** Added mountain background, Meteocons weather icons and Lucide interface icons.
+- **Did:** Added locally bundled Inter and Space Grotesk fonts.
+- **Decision:** Selected rectangular panels, translucent backgrounds and blue borders instead of rounded cards.
+- **Concepts explained:** SVG assets, weather code mapping, local asset management, CSS filters and typography.
+- **TODO:** Verify the production deployment.
+
+## 2026-12-15 — Unit testing preparation
+
+- **Did:** Created test files for saved locations, weather API, weather icons and useLocalStorage.
+- **Options considered:** Behavior-based testing versus implementation-detail testing.
+- **Decision & justification:** Deferred pending personal justification.
+- **Concepts explained:** Arrange-Act-Assert, unit testing, mocking, statement coverage, branch coverage, function coverage and line coverage.
+- **TODO:** Implement tests and achieve required coverage thresholds.
+- **Skills used:** /log-decision
+
+## 2026-12-15 — Component refactoring and automated testing
+
+- **Did:** Extracted a reusable WeatherMetric component to reduce JSX duplication and improve maintainability.
+- **Did:** Added unit, hook, API and component interaction tests using Vitest and React Testing Library.
+- **Decision:** Used behavior-based testing and mocked external API requests.
+- **Concepts explained:** Arrange-Act-Assert, renderHook, state updates, API mocking, asynchronous assertions, error recovery and code coverage.
+- **Verification:** 32 automated tests passed across five test files.
+- **Coverage:** Statements 89.80%, branches 71.02%, functions 96.49%, lines 92.18%.
+- **Result:** All configured coverage thresholds exceeded.
+- **TODO:** Production deployment and pull request submission.

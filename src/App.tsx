@@ -48,6 +48,17 @@ function SearchBar({
   );
 }
 
+function WeatherMetric({ icon, label, value }: { icon: string; label: string; value: string }) {
+  return (
+    <p>
+      <img className="metric-icon" src={getIcon(icon)} alt="" />
+      <span>
+        {label}
+        <strong>{value}</strong>
+      </span>
+    </p>
+  );
+}
 function WeatherCard({
   weather,
   unit,
@@ -75,30 +86,14 @@ function WeatherCard({
       <p>{weather.description}</p>
 
       <div className="weather-details">
-        <p>
-          <img className="metric-icon" src={getIcon('thermometer')} alt="" />
-          <span>
-            Feels like<strong>{temperature(weather.feelsLike)}</strong>
-          </span>
-        </p>
-        <p>
-          <img className="metric-icon" src={getIcon('droplet')} alt="" />
-          <span>
-            Humidity<strong>{weather.humidity}%</strong>
-          </span>
-        </p>
-        <p>
-          <img className="metric-icon" src={getIcon('wind')} alt="" />
-          <span>
-            Wind<strong>{wind}</strong>
-          </span>
-        </p>
-        <p>
-          <img className="metric-icon" src={getIcon('gauge')} alt="" />
-          <span>
-            Pressure<strong>{weather.pressure} hPa</strong>
-          </span>
-        </p>
+        <WeatherMetric
+          icon="thermometer"
+          label="Feels like"
+          value={temperature(weather.feelsLike)}
+        />
+        <WeatherMetric icon="droplet" label="Humidity" value={`${weather.humidity}%`} />
+        <WeatherMetric icon="wind" label="Wind" value={wind} />
+        <WeatherMetric icon="gauge" label="Pressure" value={`${weather.pressure} hPa`} />
       </div>
 
       <button onClick={onSave}>
