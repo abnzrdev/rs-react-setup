@@ -5,6 +5,8 @@ import type { Weather, Units } from './weatherApi';
 import type { SavedLocation } from './savedLocations';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { useSavedLocations } from './hooks/useSavedLocations';
+import { useLocationRefresh } from './hooks/useLocationRefresh';
+
 function SearchBar({
   city,
   setCity,
@@ -78,12 +80,58 @@ function WeatherCard({
   );
 }
 
+type UpdateLocation = (id: string, changes: Partial<SavedLocation>) => void;
+
+function SavedLocationItem({
+  location,
+  onRemove,
+  onUpdate,
+}: {
+  location: SavedLocation;
+  onRemove: (id: string) => void;
+  onUpdate: UpdateLocation;
+}) {
+  const { refresh, refreshing } = useLocationRefresh(location, onUpdate);
+
+  return (
+    <li>
+      <h3>{location.name}</h3>
+
+      {location.weather && (
+        <p>
+          {location.units === 'metric'
+            ? `${location.weather.tempC.toFixed(1)}°C`
+            : `${(location.weather.tempC * 1.8 + 32).toFixed(1)}°F`}
+        </p>
+      )}
+
+      <p>Units: {location.units}</p>
+
+      {location.weather && (
+        <p>Updated: {new Date(location.weather.fetchedAt).toLocaleTimeString()}</p>
+      )}
+
+      {refreshing && <p>Refreshing...</p>}
+
+      {!refreshing && location.status === 'error' && <p role="alert">{location.error}</p>}
+
+      <button onClick={refresh} disabled={refreshing}>
+        Refresh
+      </button>
+
+      <button onClick={() => onRemove(location.id)}>Remove</button>
+    </li>
+  );
+}
+
 function SavedLocations({
   locations,
   onRemove,
+  onUpdate,
 }: {
   locations: SavedLocation[];
   onRemove: (id: string) => void;
+  onUpdate: UpdateLocation;
 }) {
   return (
     <section>
@@ -93,21 +141,12 @@ function SavedLocations({
 
       <ul>
         {locations.map((location) => (
-          <li key={location.id}>
-            <h3>{location.name}</h3>
-
-            {location.weather && (
-              <p>
-                {location.units === 'metric'
-                  ? `${location.weather.tempC.toFixed(1)}°C`
-                  : `${(location.weather.tempC * 1.8 + 32).toFixed(1)}°F`}
-              </p>
-            )}
-
-            <p>Units: {location.units}</p>
-
-            <button onClick={() => onRemove(location.id)}>Remove</button>
-          </li>
+          <SavedLocationItem
+            key={location.id}
+            location={location}
+            onRemove={onRemove}
+            onUpdate={onUpdate}
+          />
         ))}
       </ul>
     </section>
@@ -119,7 +158,7 @@ export function App() {
   const [unit, setUnit] = useState<Units>('metric');
 
   const { query, weather, loading, error, search } = useWeatherSearch();
-  const { savedLocations, save, remove } = useSavedLocations();
+  const { savedLocations, save, remove, update } = useSavedLocations();
 
   return (
     <main>
@@ -141,7 +180,7 @@ export function App() {
         <WeatherCard weather={weather} unit={query.unit} onSave={() => save(weather, query.unit)} />
       )}
 
-      <SavedLocations locations={savedLocations} onRemove={remove} />
+      <SavedLocations locations={savedLocations} onRemove={remove} onUpdate={update} />
     </main>
   );
 }

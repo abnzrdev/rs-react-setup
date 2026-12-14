@@ -1,5 +1,6 @@
+import { useCallback } from 'react';
 import { useLocalStorage } from './useLocalStorage';
-import { addLocation, removeLocation } from '../savedLocations';
+import { addLocation, removeLocation, updateLocation } from '../savedLocations';
 import type { SavedLocation } from '../savedLocations';
 import type { Weather, Units } from '../weatherApi';
 
@@ -31,5 +32,12 @@ export function useSavedLocations() {
     setSavedLocations((previous) => removeLocation(previous, id));
   }
 
-  return { savedLocations, save, remove };
+  const update = useCallback(
+    (id: string, changes: Partial<SavedLocation>) => {
+      setSavedLocations((previous) => updateLocation(previous, id, changes));
+    },
+    [setSavedLocations],
+  );
+
+  return { savedLocations, save, remove, update };
 }

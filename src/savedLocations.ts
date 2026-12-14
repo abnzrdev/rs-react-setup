@@ -28,3 +28,11 @@ export function addLocation(locations: SavedLocation[], location: SavedLocation)
 export function removeLocation(locations: SavedLocation[], id: string): SavedLocation[] {
   return locations.filter((item) => item.id !== id);
 }
+
+export function updateLocation(
+  locations: SavedLocation[],
+  id: string,
+  changes: Partial<SavedLocation>,
+): SavedLocation[] {
+  return locations.map((location) => (location.id === id ? { ...location, ...changes } : location));
+}

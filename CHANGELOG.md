@@ -87,3 +87,12 @@ Concepts: Single Source of Truth, Lifting State Up, Props.
 - Chose a custom hook instead of inline persistence logic for reusability and separation of concerns.
 - Concepts: TypeScript generics, lazy state initialization, JSON serialization and browser storage.
 - TODO: Individual location refresh and tests.
+
+## 2026-12-14 — Individual location refresh
+
+- Implemented independent refresh requests for saved locations.
+- Extracted refresh logic into useLocationRefresh.
+- Used AbortController for effect cleanup.
+- Used useCallback to prevent unnecessary requests.
+- Added individual loading states and error handling.
+- Added last-updated timestamps.
