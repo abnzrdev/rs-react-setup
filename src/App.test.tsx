@@ -156,7 +156,7 @@ describe('rejects an empty city scenarios', () => {
   });
 
   it('recovers from an Error Boundary failure', () => {
-    vi.spyOn(console, 'error').mockReturnValue(undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     render(<App />);
 
     fireEvent.click(screen.getByRole('button', { name: /Test Error Boundary/iu }));
