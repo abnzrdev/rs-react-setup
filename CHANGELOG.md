@@ -31,3 +31,18 @@
 - **Decision & justification:** Chose nested layouts with two Outlets because I want the character list to remain visible while the selected character's details appear beside it.
 - **Concepts explained:** Nested routes, parent layouts, child routes and Outlet rendering.
 - **TODO:** Implement AppLayout, CharactersLayout and CharacterDetail.
+
+## 2026-12-21 — Declarative route foundation
+
+- **Did:** Implemented BrowserRouter-based declarative route configuration.
+- **Structure:** AppLayout contains the shared navigation and Outlet. CharactersLayout contains the character-list area and a second Outlet for nested details.
+- **Routes:** Root redirect, characters, dynamic character detail, About and 404.
+- **Justification:** Nested layouts preserve shared navigation and keep the character list visible when a detail route is selected.
+- **TODO:** Implement API fetching, actual character list, pagination, URL search, detail loading and close navigation, tests and deployment.
+
+## 2026-12-21 — Unit testing setup
+
+- **Decision:** Use a shared renderWithRouter helper.
+- **Reasoning:** Reduce repetition and follow the DRY principle.
+- **Concepts:** MemoryRouter, initialEntries and test isolation.
+- **TODO:** Test routing, pagination and character details.
