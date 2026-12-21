@@ -10,15 +10,12 @@ function parsePage(value: string | null): number {
   return Number.isInteger(page) && page >= 1 ? page : 1;
 }
 
-export function CharactersLayout() {
-  const { id: selectedId } = useParams();
+function useCatalogSearchParams() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // The URL controls which page and search results are displayed.
   const page = parsePage(searchParams.get('page'));
   const search = searchParams.get('search') ?? '';
-
-  const { characters, totalPages, isLoading, error } = useCharacters(page, search);
 
   // Keep page=1 in the URL even on the first visit.
   useEffect(() => {
@@ -49,6 +46,14 @@ export function CharactersLayout() {
     params.set('page', String(nextPage));
     setSearchParams(params);
   }
+
+  return { searchParams, page, search, handleSearch, handlePageChange };
+}
+
+export function CharactersLayout() {
+  const { id: selectedId } = useParams();
+  const { searchParams, page, search, handleSearch, handlePageChange } = useCatalogSearchParams();
+  const { characters, totalPages, isLoading, error } = useCharacters(page, search);
 
   return (
     <section>
