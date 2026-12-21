@@ -46,3 +46,22 @@
 - **Reasoning:** Reduce repetition and follow the DRY principle.
 - **Concepts:** MemoryRouter, initialEntries and test isolation.
 - **TODO:** Test routing, pagination and character details.
+
+## 2026-12-21 — Character list, search and details
+
+- **Options considered:** Component-based fetching versus custom hooks.
+- **Decision:** Use custom hooks to separate fetching logic from UI components.
+- **Search:** Search button or Enter instead of debouncing, to keep the implementation simple.
+- **Details:** Fetch individual characters by ID to support direct URL visits without additional caching logic.
+- **Pagination:** Combined numbered controls with Previous and Next.
+- **URL:** Keep pagination and search in query parameters and character IDs in dynamic paths.
+- **Reasoning:** Prefer a manageable implementation that is easier to understand, maintain and defend.
+- **TODO:** Implement and verify Features 3, 4 and 5.
+
+## 2026-12-21 — CharactersLayout component extraction
+
+- **Did:** Selected component extraction to simplify CharactersLayout.
+- **Options considered:** Extract smaller UI components with props versus extract URL logic into a custom hook.
+- **Decision & justification:** Chose smaller components because moving JSX and passing required values through props feels easier and more straightforward to code.
+- **Concepts explained:** Component composition, props and parent-to-child data flow.
+- **TODO:** Identify the JSX boundary, extract the component, and preserve all nine task requirements.
