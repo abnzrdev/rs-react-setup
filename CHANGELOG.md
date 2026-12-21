@@ -1,1 +1,25 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-21 — Router selection
+
+- **Did:** Evaluated React Router and TanStack Router.
+- **Options considered:** React Router and TanStack Router, considering their APIs, learning complexity, nested routing and URL handling.
+- **Decision & justification:** Chose React Router because I want a familiar and manageable learning path.
+- **Concepts explained:** Client-side routing, nested routes, route parameters and search parameters.
+- **TODO:** Configure the selected router.
+
+## 2026-12-21 — React Router mode
+
+- **Did:** Compared Declarative Mode and Data Mode.
+- **Options considered:** BrowserRouter with component-driven fetching versus createBrowserRouter with route loaders and actions.
+- **Decision & justification:** Initially considered Data Mode, then chose Declarative Mode because I want the simplest learning path and a less steep introduction to routing.
+- **Concepts explained:** BrowserRouter, RouterProvider, loaders, component-driven fetching and route configuration.
+- **TODO:** Understand route configuration and data fetching in practice.
+
+## 2026-12-21 — URL schema and pagination
+
+- **Did:** Selected a URL structure and pagination interface.
+- **Options considered:** Query-only URLs, dynamic path parameters and a hybrid approach; Previous/Next versus numbered pagination.
+- **Decision & justification:** Chose a hybrid URL because I prefer dynamic character paths for sharing and bookmarking, while keeping pagination and search in query parameters. Chose combined numbered pagination with Previous and Next.
+- **Concepts explained:** useParams, useSearchParams, URL as the source of truth, browser history and pagination synchronization.
+- **TODO:** Preserve page and search parameters when opening and closing character details; reset page to 1 when search changes.
