@@ -23,3 +23,11 @@
 - **Decision & justification:** Chose a hybrid URL because I prefer dynamic character paths for sharing and bookmarking, while keeping pagination and search in query parameters. Chose combined numbered pagination with Previous and Next.
 - **Concepts explained:** useParams, useSearchParams, URL as the source of truth, browser history and pagination synchronization.
 - **TODO:** Preserve page and search parameters when opening and closing character details; reset page to 1 when search changes.
+
+## 2026-12-21 — Nested layout architecture
+
+- **Did:** Planned the application layout and master-detail layout.
+- **Options considered:** A single layout Outlet versus nested layouts with two Outlets.
+- **Decision & justification:** Chose nested layouts with two Outlets because I want the character list to remain visible while the selected character's details appear beside it.
+- **Concepts explained:** Nested routes, parent layouts, child routes and Outlet rendering.
+- **TODO:** Implement AppLayout, CharactersLayout and CharacterDetail.
