@@ -1,20 +1,36 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { CartFlyout } from './components/CartFlyout';
+import { Header, type ActiveView } from './components/Header';
+import { ProductList } from './components/ProductList';
+
 export function App() {
+  const [activeView, setActiveView] = useState<ActiveView>('shop');
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className="app-shell">
+      <Header activeView={activeView} onNavigate={setActiveView} />
+      <div className="app-body">
+        <main className="main-content">
+          {activeView === 'shop' ? (
+            <ProductList />
+          ) : (
+            <section className="about-card">
+              <h1>Context vs. Store Rationale</h1>
+              <p>
+                Theme lives in React Context because it is an infrequent, cross-cutting UI
+                preference where whole-app updates are acceptable.
+              </p>
+              <p>
+                Products and cart live in Redux Toolkit so components subscribe selectively to
+                narrow slices and avoid unnecessary re-renders.
+              </p>
+            </section>
+          )}
+        </main>
+        <CartFlyout />
+      </div>
+    </div>
   );
 }
+
+export default App;
